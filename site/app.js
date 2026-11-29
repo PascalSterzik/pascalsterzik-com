@@ -219,9 +219,10 @@
   // The video ads fill it (9:16 cards); the center card plays its video in place. With fewer than 5 videos the 4:5 statics fill it.
   const reel = document.getElementById('reel');
   if (reel) {
-    // all videos; English ones first (the site is in English), otherwise file order
-    const vids = ADS.filter(a => a.format === 'video' && a.video_embed).map((a, i) => [a, i])
-      .sort((x, y) => (x[0].language === 'en' ? 0 : 1) - (y[0].language === 'en' ? 0 : 1) || x[1] - y[1]).map(x => x[0]);
+    // English videos only (Pascal 2026-11-29); German ones only fill up when there are fewer than 5 English ones
+    const allVids = ADS.filter(a => a.format === 'video' && a.video_embed);
+    const enVids = allVids.filter(a => a.language === 'en');
+    const vids = enVids.length >= 5 ? enVids : enVids.concat(allVids.filter(a => a.language !== 'en')).slice(0, 5);
     const isVid = vids.length >= 5;
     const list = isVid ? vids : ADS.filter(a => a.aspect_ratio === '4:5').slice(0, 14);
     const track = reel.querySelector('.reel-track');
@@ -368,7 +369,7 @@
   // ---------- Portfolio library ----------
   const lib = document.getElementById('lib');
   if (lib) {
-    const state = { tab: 'all', lang: 'all', q: '', rand: null, f: { niche: new Set(), ad_type: new Set(), format: new Set(), awareness_stage: new Set(), brand_name: new Set(), language: new Set() } };
+    const state = { tab: 'all', lang: 'en', q: '', rand: null, f: { niche: new Set(), ad_type: new Set(), format: new Set(), awareness_stage: new Set(), brand_name: new Set(), language: new Set() } };
     const FILTERS = [
       ['niche', 'Niche', v => v],
       ['ad_type', 'Format', v => cap(v)],
@@ -386,12 +387,12 @@
     // Filter chips: only filters with 2+ values
     const chipsEl = document.getElementById('chips');
     const chevron = '<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>';
-    // Language has its own switch (All languages / English / German), always shown
+    // Language has its own switch (English / German), always shown; English is the default (Pascal 2026-11-29: nobody needs both at once)
     const langEl = document.getElementById('langs');
     // phones show EN / DE so both toggles fit side by side
-    const langDefs = [['all', 'All<span class="wide"> languages</span>', ADS.length], ['en', '<span class="full">English</span><span class="short">EN</span>'], ['de', '<span class="full">German</span><span class="short">DE</span>']]
+    const langDefs = [['en', '<span class="full">English</span><span class="short">EN</span>'], ['de', '<span class="full">German</span><span class="short">DE</span>']]
       .map(([k, l, n]) => [k, l, n ?? ADS.filter(a => a.language === k).length]);
-    langEl.innerHTML = langDefs.map(([k, l, n]) => `<button class="tab" role="tab" data-lang="${k}" aria-selected="${k === 'all'}"${n ? '' : ' disabled'}>${l}</button>`).join('');
+    langEl.innerHTML = langDefs.map(([k, l, n]) => `<button class="tab" role="tab" data-lang="${k}" aria-selected="${k === 'en'}"${n ? '' : ' disabled'}>${l}</button>`).join('');
     langEl.addEventListener('click', e => { const t = e.target.closest('.tab'); if (!t || t.disabled) return; state.lang = t.dataset.lang; langEl.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); render(); });
 
     const active = FILTERS.filter(([k]) => k !== 'language' && new Set(ADS.map(a => a[k])).size > 1);
@@ -486,7 +487,7 @@
 
     function clearAll() {
       Object.values(state.f).forEach(s => s.clear()); state.q = ''; document.getElementById('q').value = '';
-      state.lang = 'all'; langEl.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.lang === 'all'));
+      state.lang = 'en'; langEl.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.lang === 'en'));
       chipsEl.querySelectorAll('input').forEach(i => i.checked = false); render();
     }
     document.getElementById('q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
@@ -498,7 +499,7 @@
 
     function current() {
       let list = ADS.filter(a => (state.tab === 'all' || a.format === state.tab)
-        && (state.lang === 'all' || a.language === state.lang)
+        && a.language === state.lang
         && Object.entries(state.f).every(([k, s]) => !s.size || s.has(a[k]))
         && (!state.q || [a.brand_name, a.product, a.niche, a.ad_type, a.headline, a.primary_text].join(' ').toLowerCase().includes(state.q)));
       if (state.rand) list = list.slice().sort((x, y) => state.rand.get(x.slug) - state.rand.get(y.slug));
@@ -512,7 +513,7 @@
       const nFilters = Object.values(state.f).reduce((n, s) => n + s.size, 0);
       chipsEl.querySelectorAll('input[data-f]').forEach(i => { i.checked = state.f[i.dataset.f].has(i.value); });
       chipsEl.querySelectorAll('.chip').forEach(c => { const n = state.f[c.dataset.chip].size; const b = c.querySelector('.n'); b.hidden = !n; b.textContent = n; c.classList.toggle('active', !!n); });
-      document.getElementById('clear-all').hidden = !(nFilters || state.q || state.lang !== 'all');
+      document.getElementById('clear-all').hidden = !(nFilters || state.q || state.lang !== 'en');
       empty.hidden = list.length > 0;
       draw();
     }
