@@ -754,7 +754,7 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/mars-men-dad-bod-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e5cf40b7e0a28e946247",
-  "rank": 7
+  "rank": 1
  },
  {
   "slug": "primals-1938-bristles-video-01",
