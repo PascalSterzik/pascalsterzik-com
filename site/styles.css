@@ -531,6 +531,11 @@ textarea.field { padding: 1rem 1.1rem; min-height: 140px; resize: vertical; line
 
 h1, h2 { text-transform: uppercase; letter-spacing: -0.01em; }
 .hero h1 { font-size: clamp(3.1rem, 5.2vw, 4.6rem); max-width: 17ch; }
+/* Hero centered (Pascal 2026-12-03): photo on top, then eyebrow, headline and buttons, all centered */
+.hero .hero-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: clamp(1.5rem, 3vw, 2rem); }
+.hero .hero-photo { order: -1; width: clamp(132px, 16vw, 200px); border-radius: 20px; }
+.hero h1 { margin-inline: auto; }
+.hero .actions { justify-content: center; }
 /* reel cards sit right under the heading */
 .reel .reel-stage { margin-top: .5rem; }
 .reel .reel-track { padding-top: 26px; }
