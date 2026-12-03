@@ -501,7 +501,7 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/dgj-sent-by-mistake-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d6e975a7f4fa5ab668bd",
-  "rank": 8
+  "rank": 1
  },
  {
   "slug": "mirelia-guy-on-vacation-video-01",
