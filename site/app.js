@@ -2,6 +2,10 @@
   const ADS = (window.ADS || []).slice();
   const STAGES = { unaware: 'Unaware', problem_aware: 'Problem aware', solution_aware: 'Solution aware', product_aware: 'Product aware', most_aware: 'Most aware' };
   const STAGE_ORDER = Object.keys(STAGES);
+  // Funnel stage shown on the site (Pascal 2026-12-04): unaware + problem aware = TOF, solution aware = MOF, product + most aware = BOF
+  const FUNNEL = { unaware: 'TOF', problem_aware: 'TOF', solution_aware: 'MOF', product_aware: 'BOF', most_aware: 'BOF' };
+  const FUNNEL_ORDER = ['TOF', 'MOF', 'BOF'];
+  ADS.forEach(a => { a.funnel = FUNNEL[a.awareness_stage] || 'TOF'; });
   const FORMATS = { image: 'Static', video: 'Video', carousel: 'Carousel' };
   const LANGS = { en: 'English', de: 'German' };
   const AVATAR = ['#1F6F5C', '#8A3B2E', '#5A3E8C', '#2D5B8F', '#8C6A1F', '#3C6E2E', '#7A2F5B'];
@@ -145,7 +149,7 @@
       <dl class="facts">
         <dt>Niche</dt><dd>${esc(a.niche)}</dd>
         <dt>Format</dt><dd>${esc(cap(a.ad_type))}</dd>
-        <dt>Awareness stage</dt><dd>${esc(STAGES[a.awareness_stage] || a.awareness_stage)}</dd>
+        <dt>Funnel stage</dt><dd>${esc(a.funnel)}</dd>
         <dt>Size</dt><dd>${esc(a.aspect_ratio)}</dd>
       </dl>${a.brief_url ? `<a class="btn btn-primary brief-btn" href="${esc(a.brief_url)}" target="_blank" rel="noopener">View brief</a>` : ''}`;
     modal.querySelector('.pos').textContent = `${modalIdx + 1} / ${modalList.length}`;
@@ -369,14 +373,15 @@
   // ---------- Portfolio library ----------
   const lib = document.getElementById('lib');
   if (lib) {
-    const state = { tab: 'all', lang: 'en', q: '', rand: null, f: { niche: new Set(), ad_type: new Set(), format: new Set(), awareness_stage: new Set(), brand_name: new Set(), language: new Set() } };
+    // Filters use broad groups (Pascal 2026-12-04: one-ad niches make no sense with ~40 ads); the ad popup keeps the specific niche and format
+    const state = { tab: 'all', lang: 'en', q: '', rand: null, f: { category: new Set(), format_group: new Set(), funnel: new Set(), brand_name: new Set() } };
     const FILTERS = [
-      ['niche', 'Niche', v => v],
-      ['ad_type', 'Format', v => cap(v)],
-      ['awareness_stage', 'Awareness stage', v => STAGES[v] || v],
+      ['category', 'Niche', v => v],
+      ['format_group', 'Format', v => v],
+      ['funnel', 'Funnel stage', v => v],
       ['brand_name', 'Brand', v => v],
-      ['language', 'Language', v => LANGS[v] || v],
     ];
+    const sortVals = (k, vals, fmt) => vals.sort(k === 'funnel' ? (x, y) => FUNNEL_ORDER.indexOf(x) - FUNNEL_ORDER.indexOf(y) : (x, y) => fmt(x).localeCompare(fmt(y)));
     // Tabs: only formats that have ads
     const tabsEl = document.getElementById('tabs');
     const tabDefs = [['all', 'All', ADS.length], ['image', 'Statics'], ['video', 'Videos'], ['carousel', 'Carousels']]
@@ -395,13 +400,27 @@
     langEl.innerHTML = langDefs.map(([k, l, n]) => `<button class="tab" role="tab" data-lang="${k}" aria-selected="${k === 'en'}"${n ? '' : ' disabled'}>${l}</button>`).join('');
     langEl.addEventListener('click', e => { const t = e.target.closest('.tab'); if (!t || t.disabled) return; state.lang = t.dataset.lang; langEl.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); render(); });
 
-    const active = FILTERS.filter(([k]) => k !== 'language' && new Set(ADS.map(a => a[k])).size > 1);
-    chipsEl.innerHTML = active.map(([k, label, fmt]) => {
-      let vals = [...new Set(ADS.map(a => a[k]))];
-      vals.sort(k === 'awareness_stage' ? (x, y) => STAGE_ORDER.indexOf(x) - STAGE_ORDER.indexOf(y) : (x, y) => fmt(x).localeCompare(fmt(y)));
-      return `<div class="chip-wrap"><button class="chip" data-chip="${k}" aria-expanded="false" aria-haspopup="true">${label}<span class="n" hidden></span>${chevron}</button>
-        <div class="pop" hidden data-pop="${k}">${vals.map(v => `<label><input type="checkbox" value="${esc(v)}" data-f="${k}">${esc(fmt(v))}<span class="c">${ADS.filter(a => a[k] === v).length}</span></label>`).join('')}</div></div>`;
-    }).join('') + `<button class="clear" id="clear-all" hidden>Clear all</button>`;
+    // Options only for the ads you can see: the current tab, language, search and the OTHER filters (each filter's own picks don't hide its options)
+    function base(skip) {
+      return ADS.filter(a => (state.tab === 'all' || a.format === state.tab) && a.language === state.lang
+        && Object.entries(state.f).every(([k, s]) => k === skip || !s.size || s.has(a[k]))
+        && (!state.q || [a.brand_name, a.product, a.niche, a.category, a.ad_type, a.format_group, a.headline, a.primary_text].join(' ').toLowerCase().includes(state.q)));
+    }
+    function options(k) {
+      const [, , fmt] = FILTERS.find(f => f[0] === k), pool = base(k), n = new Map();
+      pool.forEach(a => n.set(a[k], (n.get(a[k]) || 0) + 1));
+      state.f[k].forEach(v => { if (!n.has(v)) n.set(v, 0); }); // a pick stays visible (count 0) so it can be unticked
+      return sortVals(k, [...n.keys()], fmt).map(v => [v, n.get(v), fmt(v)]);
+    }
+    chipsEl.innerHTML = FILTERS.map(([k, label]) => `<div class="chip-wrap" data-wrap="${k}"><button class="chip" data-chip="${k}" aria-expanded="false" aria-haspopup="true">${label}<span class="n" hidden></span>${chevron}</button>
+        <div class="pop" hidden data-pop="${k}"></div></div>`).join('') + `<button class="clear" id="clear-all" hidden>Clear all</button>`;
+    function fillPops() {
+      FILTERS.forEach(([k]) => {
+        const opts = options(k);
+        chipsEl.querySelector(`[data-wrap="${k}"]`).hidden = opts.length < 2 && !state.f[k].size; // one option filters nothing
+        chipsEl.querySelector(`[data-pop="${k}"]`).innerHTML = opts.map(([v, c, l]) => `<label><input type="checkbox" value="${esc(v)}" data-f="${k}"${state.f[k].has(v) ? ' checked' : ''}>${esc(l)}<span class="c">${c}</span></label>`).join('');
+      });
+    }
     chipsEl.addEventListener('click', e => {
       const chip = e.target.closest('.chip');
       if (chip && narrow.matches) { closePops(); openSheet(chip.dataset.chip); e.stopPropagation(); return; }
@@ -421,8 +440,10 @@
     // the list opens under its button but never past the screen edges (fixed position, so the chip row can scroll sideways)
     function placePop(chip, pop) {
       const r = chip.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = Math.min(pop.offsetWidth, vw - 16);
-      pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + 'px';
-      pop.style.top = (r.bottom + 8) + 'px';
+      // .toolbar has backdrop-filter, so it (not the screen) is the box a fixed child is placed in: subtract its offset
+      const op = pop.offsetParent, o = op && op !== document.body ? op.getBoundingClientRect() : { left: 0, top: 0 };
+      pop.style.left = (Math.max(8, Math.min(r.left, vw - w - 8)) - o.left) + 'px';
+      pop.style.top = (r.bottom + 8 - o.top) + 'px';
       pop.style.maxHeight = Math.max(160, Math.min(380, innerHeight - r.bottom - 20)) + 'px';
     }
     // keep an open list under its button while the page or the chip row scrolls (phones fire scroll when the browser bar moves)
@@ -450,11 +471,9 @@
     let sheetKey = null, prevOverflow = '';
     function openSheet(k) {
       sheetKey = k;
-      const [, label, fmt] = FILTERS.find(f => f[0] === k);
-      let vals = [...new Set(ADS.map(a => a[k]))];
-      vals.sort(k === 'awareness_stage' ? (x, y) => STAGE_ORDER.indexOf(x) - STAGE_ORDER.indexOf(y) : (x, y) => fmt(x).localeCompare(fmt(y)));
+      const [, label] = FILTERS.find(f => f[0] === k);
       sheet.querySelector('#sheet-title').textContent = label;
-      sheetBody.innerHTML = vals.map(v => `<label class="sheet-row"><span>${esc(fmt(v))}</span><span class="c">${ADS.filter(a => a[k] === v).length}</span><input type="checkbox" value="${esc(v)}"${state.f[k].has(v) ? ' checked' : ''}></label>`).join('');
+      sheetBody.innerHTML = options(k).map(([v, c, l]) => `<label class="sheet-row"><span>${esc(l)}</span><span class="c">${c}</span><input type="checkbox" value="${esc(v)}"${state.f[k].has(v) ? ' checked' : ''}></label>`).join('');
       sheetBody.scrollTop = 0;
       prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
       sheet.hidden = false;
@@ -498,10 +517,7 @@
     });
 
     function current() {
-      let list = ADS.filter(a => (state.tab === 'all' || a.format === state.tab)
-        && a.language === state.lang
-        && Object.entries(state.f).every(([k, s]) => !s.size || s.has(a[k]))
-        && (!state.q || [a.brand_name, a.product, a.niche, a.ad_type, a.headline, a.primary_text].join(' ').toLowerCase().includes(state.q)));
+      let list = base(null);
       if (state.rand) list = list.slice().sort((x, y) => state.rand.get(x.slug) - state.rand.get(y.slug));
       else list = list.slice().sort((x, y) => (x.rank ?? 9999) - (y.rank ?? 9999)); // best ads first (rank set from the quality scores), solid ones at the end
       return list;
@@ -510,8 +526,12 @@
     const draw = bindLayout(lib, current);
     function render() {
       const list = current();
+      // a language or tab switch drops picks that no ad in the new view has
+      FILTERS.forEach(([k]) => { const have = new Set(base(k).map(a => a[k])); state.f[k].forEach(v => { if (!have.has(v)) state.f[k].delete(v); }); });
       const nFilters = Object.values(state.f).reduce((n, s) => n + s.size, 0);
-      chipsEl.querySelectorAll('input[data-f]').forEach(i => { i.checked = state.f[i.dataset.f].has(i.value); });
+      const openPop = chipsEl.querySelector('.pop:not([hidden])');
+      fillPops();
+      if (openPop) placePop(openPop.previousElementSibling, openPop);
       chipsEl.querySelectorAll('.chip').forEach(c => { const n = state.f[c.dataset.chip].size; const b = c.querySelector('.n'); b.hidden = !n; b.textContent = n; c.classList.toggle('active', !!n); });
       document.getElementById('clear-all').hidden = !(nFilters || state.q || state.lang !== 'en');
       empty.hidden = list.length > 0;

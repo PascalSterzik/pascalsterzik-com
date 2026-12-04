@@ -5,7 +5,7 @@ window.ADS = [
   "brand_domain": "smithey.com",
   "product": "Polished cast iron skillets",
   "niche": "Premium cookware (cast iron)",
-  "ad_type": "BREAKING news frame",
+  "ad_type": "breaking news frame",
   "format": "image",
   "awareness_stage": "solution_aware",
   "language": "en",
@@ -17,7 +17,9 @@ window.ADS = [
   "aspect_ratio": "4:5",
   "media": "/ads/smithey-breaking-news-01.webp",
   "sort_order": 48,
-  "rank": 2
+  "rank": 2,
+  "category": "Home & cleaning",
+  "format_group": "News & article"
  },
  {
   "slug": "legendairy-milk-08-breaking-news-one-ounce",
@@ -37,7 +39,9 @@ window.ADS = [
   "aspect_ratio": "1:1",
   "media": "/ads/legendairy-milk-08-breaking-news-one-ounce.webp",
   "sort_order": 37,
-  "rank": 3
+  "rank": 3,
+  "category": "Supplements",
+  "format_group": "News & article"
  },
  {
   "slug": "uromend-side-effects-01",
@@ -58,7 +62,9 @@ window.ADS = [
   "media": "/ads/uromend-side-effects-01.webp",
   "sort_order": 86,
   "featured": true,
-  "rank": 4
+  "rank": 4,
+  "category": "Supplements",
+  "format_group": "Curiosity & proof"
  },
  {
   "slug": "gotyu-clay-scene-01",
@@ -79,7 +85,9 @@ window.ADS = [
   "media": "/ads/gotyu-clay-scene-01.webp",
   "sort_order": 82,
   "featured": true,
-  "rank": 6
+  "rank": 6,
+  "category": "Apparel & footwear",
+  "format_group": "Comparison"
  },
  {
   "slug": "elvetta-reply-3-foods-de-01",
@@ -100,7 +108,9 @@ window.ADS = [
   "media": "/ads/elvetta-reply-3-foods-de-01.webp",
   "sort_order": 135,
   "featured": true,
-  "rank": 10
+  "rank": 10,
+  "category": "Supplements",
+  "format_group": "Social post"
  },
  {
   "slug": "ketorvex-push-capsule-de-01",
@@ -121,7 +131,9 @@ window.ADS = [
   "media": "/ads/ketorvex-push-capsule-de-01.webp",
   "sort_order": 131,
   "featured": true,
-  "rank": 12
+  "rank": 12,
+  "category": "Supplements",
+  "format_group": "Social post"
  },
  {
   "slug": "kittysupps-problem-photo-01",
@@ -142,7 +154,9 @@ window.ADS = [
   "media": "/ads/kittysupps-problem-photo-01.webp",
   "sort_order": 94,
   "featured": true,
-  "rank": 14
+  "rank": 14,
+  "category": "Pets",
+  "format_group": "Problem photo"
  },
  {
   "slug": "cozy-heaven-thermal-bed-01",
@@ -163,7 +177,9 @@ window.ADS = [
   "media": "/ads/cozy-heaven-thermal-bed-01.webp",
   "sort_order": 79,
   "featured": true,
-  "rank": 17
+  "rank": 17,
+  "category": "Home & cleaning",
+  "format_group": "Comparison"
  },
  {
   "slug": "smithey-news-frame-01",
@@ -183,7 +199,9 @@ window.ADS = [
   "aspect_ratio": "4:5",
   "media": "/ads/smithey-news-frame-01.webp",
   "sort_order": 43,
-  "rank": 18
+  "rank": 18,
+  "category": "Home & cleaning",
+  "format_group": "News & article"
  },
  {
   "slug": "xero-shoes-breaking-news-01",
@@ -203,7 +221,9 @@ window.ADS = [
   "aspect_ratio": "4:5",
   "media": "/ads/xero-shoes-breaking-news-01.webp",
   "sort_order": 44,
-  "rank": 23
+  "rank": 23,
+  "category": "Apparel & footwear",
+  "format_group": "News & article"
  },
  {
   "slug": "vusilia-limescale-pipe-de-01",
@@ -224,7 +244,9 @@ window.ADS = [
   "media": "/ads/vusilia-limescale-pipe-de-01.webp",
   "sort_order": 121,
   "featured": true,
-  "rank": 24
+  "rank": 24,
+  "category": "Supplements",
+  "format_group": "Problem photo"
  },
  {
   "slug": "noreno-split-face-01",
@@ -245,7 +267,9 @@ window.ADS = [
   "media": "/ads/noreno-split-face-01.webp",
   "sort_order": 80,
   "featured": true,
-  "rank": 26
+  "rank": 26,
+  "category": "Beauty & personal care",
+  "format_group": "Comparison"
  },
  {
   "slug": "legendairy-milk-14-meme-instagram-vs-3-am",
@@ -265,7 +289,9 @@ window.ADS = [
   "aspect_ratio": "4:5",
   "media": "/ads/legendairy-milk-14-meme-instagram-vs-3-am.webp",
   "sort_order": 67,
-  "rank": 29
+  "rank": 29,
+  "category": "Supplements",
+  "format_group": "Social post"
  },
  {
   "slug": "the-odorless-cat-coffee-jar-01",
@@ -286,7 +312,9 @@ window.ADS = [
   "media": "/ads/the-odorless-cat-coffee-jar-01.webp",
   "sort_order": 89,
   "featured": true,
-  "rank": 34
+  "rank": 34,
+  "category": "Pets",
+  "format_group": "Curiosity & proof"
  },
  {
   "slug": "elvetta-newspaper-fastest-way-de-01",
@@ -307,7 +335,9 @@ window.ADS = [
   "media": "/ads/elvetta-newspaper-fastest-way-de-01.webp",
   "sort_order": 134,
   "featured": true,
-  "rank": 45
+  "rank": 45,
+  "category": "Supplements",
+  "format_group": "News & article"
  },
  {
   "slug": "ketorvex-christmas-photos-de-01",
@@ -328,7 +358,9 @@ window.ADS = [
   "media": "/ads/ketorvex-christmas-photos-de-01.webp",
   "sort_order": 130,
   "featured": true,
-  "rank": 46
+  "rank": 46,
+  "category": "Supplements",
+  "format_group": "Comparison"
  },
  {
   "slug": "legendairy-milk-09-receipt-milk-supply-to-do-list",
@@ -348,7 +380,9 @@ window.ADS = [
   "aspect_ratio": "4:5",
   "media": "/ads/legendairy-milk-09-receipt-milk-supply-to-do-list.webp",
   "sort_order": 42,
-  "rank": 57
+  "rank": 57,
+  "category": "Supplements",
+  "format_group": "Problem photo"
  },
  {
   "slug": "xero-shoes-warranty-01",
@@ -368,7 +402,9 @@ window.ADS = [
   "aspect_ratio": "4:5",
   "media": "/ads/xero-shoes-warranty-01.webp",
   "sort_order": 69,
-  "rank": 65
+  "rank": 65,
+  "category": "Apparel & footwear",
+  "format_group": "Curiosity & proof"
  },
  {
   "slug": "elvetta-tv-morning-tip-de-01",
@@ -389,7 +425,9 @@ window.ADS = [
   "media": "/ads/elvetta-tv-morning-tip-de-01.webp",
   "sort_order": 136,
   "featured": true,
-  "rank": 68
+  "rank": 68,
+  "category": "Supplements",
+  "format_group": "News & article"
  },
  {
   "slug": "xero-shoes-x-post-01",
@@ -409,7 +447,9 @@ window.ADS = [
   "aspect_ratio": "4:5",
   "media": "/ads/xero-shoes-x-post-01.webp",
   "sort_order": 29,
-  "rank": 107
+  "rank": 107,
+  "category": "Apparel & footwear",
+  "format_group": "Social post"
  },
  {
   "slug": "purely-nutrient-tinder-date-video-01",
@@ -432,7 +472,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/purely-nutrient-tinder-date-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d23c75a7f4fa5ab65320",
-  "rank": 109
+  "rank": 109,
+  "category": "Supplements",
+  "format_group": "Story & skit"
  },
  {
   "slug": "kuro-two-men-ramipril-video-01",
@@ -455,7 +497,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/kuro-two-men-ramipril-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d4f775a7f4fa5ab65ffb",
-  "rank": 16
+  "rank": 16,
+  "category": "Supplements",
+  "format_group": "Story & skit"
  },
  {
   "slug": "mirelia-ex-millionaire-video-01",
@@ -478,7 +522,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/mirelia-ex-millionaire-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d5f6385492d4017092ff",
-  "rank": 30
+  "rank": 30,
+  "category": "Supplements",
+  "format_group": "Story & skit"
  },
  {
   "slug": "dgj-sent-by-mistake-video-01",
@@ -501,7 +547,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/dgj-sent-by-mistake-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d6e975a7f4fa5ab668bd",
-  "rank": 1
+  "rank": 1,
+  "category": "Supplements",
+  "format_group": "Story & skit"
  },
  {
   "slug": "mirelia-guy-on-vacation-video-01",
@@ -524,7 +572,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/mirelia-guy-on-vacation-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d7e1385492d401709b94",
-  "rank": 38
+  "rank": 38,
+  "category": "Supplements",
+  "format_group": "Story & skit"
  },
  {
   "slug": "tasty-dose-last-box-video-01",
@@ -547,7 +597,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/tasty-dose-last-box-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d8a9385492d401709fd2",
-  "rank": 43
+  "rank": 43,
+  "category": "Food & drink",
+  "format_group": "Story & skit"
  },
  {
   "slug": "ryer-clean-interior-video-01",
@@ -570,7 +622,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/ryer-clean-interior-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d9ab385492d40170a51a",
-  "rank": 102
+  "rank": 102,
+  "category": "Home & cleaning",
+  "format_group": "UGC & talking head"
  },
  {
   "slug": "vusilia-knovita-alarm-clock-video-01",
@@ -593,7 +647,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/vusilia-knovita-alarm-clock-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06da01385492d40170a6aa",
-  "rank": 103
+  "rank": 103,
+  "category": "Supplements",
+  "format_group": "Story & skit"
  },
  {
   "slug": "mirelia-millionaire-family-toilets-video-01",
@@ -616,7 +672,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/mirelia-millionaire-family-toilets-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d2a4385492d401708334",
-  "rank": 48
+  "rank": 48,
+  "category": "Supplements",
+  "format_group": "Story & skit"
  },
  {
   "slug": "mirelia-kerstin-not-fat-video-01",
@@ -639,7 +697,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/mirelia-kerstin-not-fat-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d38875a7f4fa5ab659c5",
-  "rank": 22
+  "rank": 22,
+  "category": "Supplements",
+  "format_group": "UGC & talking head"
  },
  {
   "slug": "mirelia-empty-glass-video-01",
@@ -662,7 +722,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/mirelia-empty-glass-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d45b75a7f4fa5ab65db2",
-  "rank": 31
+  "rank": 31,
+  "category": "Supplements",
+  "format_group": "Story & skit"
  },
  {
   "slug": "ryer-gti-dirty-interior-video-01",
@@ -685,7 +747,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/ryer-gti-dirty-interior-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06db96385492d40170ada1",
-  "rank": 9
+  "rank": 9,
+  "category": "Home & cleaning",
+  "format_group": "Story & skit"
  },
  {
   "slug": "ryer-mattress-dirty-water-video-01",
@@ -708,7 +772,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/ryer-mattress-dirty-water-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06dc5b75a7f4fa5ab680b7",
-  "rank": 11
+  "rank": 11,
+  "category": "Home & cleaning",
+  "format_group": "Problem photo"
  },
  {
   "slug": "mens-best-shirt-clings-video-01",
@@ -731,7 +797,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/mens-best-shirt-clings-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06db4075a7f4fa5ab67c0f",
-  "rank": 39
+  "rank": 39,
+  "category": "Apparel & footwear",
+  "format_group": "Story & skit"
  },
  {
   "slug": "mars-men-dad-bod-video-01",
@@ -755,7 +823,9 @@ window.ADS = [
   "poster_url": "/ads/mars-men-dad-bod-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e5cf40b7e0a28e946247",
   "rank": 1,
-  "brief_url": "https://docs.google.com/document/d/185YvBb26Yzb0KYtn78AXgwczlUna-2Sz1qEU_KjsOg4/edit?usp=sharing"
+  "brief_url": "https://docs.google.com/document/d/185YvBb26Yzb0KYtn78AXgwczlUna-2Sz1qEU_KjsOg4/edit?usp=sharing",
+  "category": "Supplements",
+  "format_group": "Explainer"
  },
  {
   "slug": "primals-1938-bristles-video-01",
@@ -778,7 +848,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/primals-1938-bristles-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e66545faabbfced097d8",
-  "rank": 28
+  "rank": 28,
+  "category": "Beauty & personal care",
+  "format_group": "Explainer"
  },
  {
   "slug": "scandi-gum-gum-vs-mint-video-01",
@@ -801,7 +873,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/scandi-gum-gum-vs-mint-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e67b40b7e0a28e94638c",
-  "rank": 13
+  "rank": 13,
+  "category": "Food & drink",
+  "format_group": "Story & skit"
  },
  {
   "slug": "tradesman-dad-song-video-01",
@@ -825,7 +899,9 @@ window.ADS = [
   "poster_url": "/ads/tradesman-dad-song-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e69045faabbfced0982b",
   "rank": 21,
-  "brief_url": "https://docs.google.com/document/d/16mBeRNxaXfSVwPUEcSSLmuuxKu6KLnamiafwWkLT_TQ/edit?usp=sharing"
+  "brief_url": "https://docs.google.com/document/d/16mBeRNxaXfSVwPUEcSSLmuuxKu6KLnamiafwWkLT_TQ/edit?usp=sharing",
+  "category": "Supplements",
+  "format_group": "Story & skit"
  },
  {
   "slug": "blissal-american-vs-japanese-video-01",
@@ -848,7 +924,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/blissal-american-vs-japanese-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e56640b7e0a28e94617a",
-  "rank": 5
+  "rank": 5,
+  "category": "Beauty & personal care",
+  "format_group": "Comparison"
  },
  {
   "slug": "hello-klean-curly-hair-video-01",
@@ -871,7 +949,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/hello-klean-curly-hair-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e59740b7e0a28e9461c5",
-  "rank": 42
+  "rank": 42,
+  "category": "Beauty & personal care",
+  "format_group": "UGC & talking head"
  },
  {
   "slug": "nero-plastic-upgrade-video-01",
@@ -894,7 +974,9 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/nero-plastic-upgrade-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e5ed40b7e0a28e946274",
-  "rank": 15
+  "rank": 15,
+  "category": "Apparel & footwear",
+  "format_group": "Story & skit"
  },
  {
   "slug": "ilyra-cherry-firefighter-video-01",
@@ -917,6 +999,8 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/ilyra-cherry-firefighter-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e5ab45faabbfced09669",
-  "rank": 25
+  "rank": 25,
+  "category": "Supplements",
+  "format_group": "Explainer"
  }
 ];
