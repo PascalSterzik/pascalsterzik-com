@@ -318,6 +318,7 @@ p { margin: 0; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 1.75rem 0; font-size: .95rem; }
 .facts dt { color: #8A99AE; }
 .facts dd { margin: 0; }
+.brief-btn { display: inline-flex; margin-top: .25rem; } /* opens the ad brief (Google Doc) */
 .copy-block { border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.25rem; margin-top: 1.25rem; }
 .copy-block h3 { font: 600 .8rem var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: #8A99AE; margin-bottom: .5rem; }
 .copy-block p { white-space: pre-line; color: #DCE3EC; }

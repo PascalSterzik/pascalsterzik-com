@@ -147,7 +147,7 @@
         <dt>Format</dt><dd>${esc(cap(a.ad_type))}</dd>
         <dt>Awareness stage</dt><dd>${esc(STAGES[a.awareness_stage] || a.awareness_stage)}</dd>
         <dt>Size</dt><dd>${esc(a.aspect_ratio)}</dd>
-      </dl>`;
+      </dl>${a.brief_url ? `<a class="btn btn-primary brief-btn" href="${esc(a.brief_url)}" target="_blank" rel="noopener">View brief</a>` : ''}`;
     modal.querySelector('.pos').textContent = `${modalIdx + 1} / ${modalList.length}`;
     // the Gumlet player takes focus when it loads, which would swallow Escape and the arrow keys: hand focus back
     const fr = modal.querySelector('.post iframe');

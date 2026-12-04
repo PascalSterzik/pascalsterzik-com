@@ -754,7 +754,8 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/mars-men-dad-bod-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e5cf40b7e0a28e946247",
-  "rank": 1
+  "rank": 1,
+  "brief_url": "https://docs.google.com/document/d/185YvBb26Yzb0KYtn78AXgwczlUna-2Sz1qEU_KjsOg4/edit?usp=sharing"
  },
  {
   "slug": "primals-1938-bristles-video-01",
@@ -823,7 +824,8 @@ window.ADS = [
   "featured": true,
   "poster_url": "/ads/tradesman-dad-song-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e69045faabbfced0982b",
-  "rank": 21
+  "rank": 21,
+  "brief_url": "https://docs.google.com/document/d/16mBeRNxaXfSVwPUEcSSLmuuxKu6KLnamiafwWkLT_TQ/edit?usp=sharing"
  },
  {
   "slug": "blissal-american-vs-japanese-video-01",
