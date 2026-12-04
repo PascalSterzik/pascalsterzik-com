@@ -293,6 +293,7 @@ p { margin: 0; }
 .lib { padding: 2rem 0 var(--section); }
 .empty { text-align: center; padding: 5rem 1rem; color: var(--on-dark-soft); }
 .empty .clear { font-size: 1rem; }
+.post-sponsored:empty { display: none; }
 
 /* Modal */
 .modal { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: clamp(0px, 3vw, 32px); }
@@ -301,6 +302,8 @@ p { margin: 0; }
 .modal .panel { position: relative; width: min(1100px, 100%); max-height: 100%; overflow: auto; background: var(--navy-900); color: var(--on-dark); border-radius: 18px; border: 1px solid rgba(255,255,255,.08); display: grid; grid-template-columns: minmax(0, 430px) 1fr; animation: pop .3s var(--ease); }
 @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
 .modal .post { background: #fff; color: #1C1E21; margin: 20px; border-radius: 12px; overflow: hidden; align-self: start; }
+/* desktop: a 9:16 video fits the screen height, so its headline and button stay visible without scrolling (2026-12-04) */
+@media (min-width: 821px) { .modal .post-media[style*="9/16"] { width: min(100%, calc((100vh - 400px) * 9 / 16)); margin: 0 auto; } }
 .modal .post-copy { padding: 0 14px 12px; }
 .modal .post .post-text { margin: 0; max-height: none; display: block; white-space: pre-line; -webkit-line-clamp: unset; overflow: visible; font-size: .92rem; }
 .modal .post .post-text.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; max-height: calc(5 * 1.45em); }
@@ -626,7 +629,7 @@ html { background: var(--navy-900); }
   .toolbar { position: sticky; top: var(--header-h, 68px); }
   .toolbar .wrap { padding-top: 10px; padding-bottom: 10px; gap: 8px; }
   /* chips in one line that scrolls sideways, so the sticky bar stays short */
-  #chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 -16px; padding: 0 16px; }
+  #chips { flex-wrap: wrap; } /* 4 chips fit in two rows; a sideways-scrolling row hid Brand (2026-12-04) */
   #chips::-webkit-scrollbar { display: none; }
   #chips .chip, #chips .clear { flex: none; white-space: nowrap; }
 }

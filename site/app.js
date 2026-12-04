@@ -506,7 +506,7 @@
 
     function clearAll() {
       Object.values(state.f).forEach(s => s.clear()); state.q = ''; document.getElementById('q').value = '';
-      state.lang = 'en'; langEl.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.lang === 'en'));
+      state.rand = null;
       chipsEl.querySelectorAll('input').forEach(i => i.checked = false); render();
     }
     document.getElementById('q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
@@ -533,15 +533,18 @@
       fillPops();
       if (openPop) placePop(openPop.previousElementSibling, openPop);
       chipsEl.querySelectorAll('.chip').forEach(c => { const n = state.f[c.dataset.chip].size; const b = c.querySelector('.n'); b.hidden = !n; b.textContent = n; c.classList.toggle('active', !!n); });
-      document.getElementById('clear-all').hidden = !(nFilters || state.q || state.lang !== 'en');
       empty.hidden = list.length > 0;
+      document.getElementById('clear-all').hidden = !(nFilters || state.q) || !empty.hidden; // the empty state has its own button
       draw();
     }
     bindCards(lib, current);
     empty.querySelector('.clear').addEventListener('click', clearAll);
     render();
-    const m = location.hash.match(/^#ad=(.+)$/);
-    if (m) openAd(decodeURIComponent(m[1]), ADS);
+    const m = location.hash.match(/^#ad=(.+)$/), hit = m && ADS.find(a => a.slug === decodeURIComponent(m[1]));
+    if (hit) {
+      if (hit.language !== state.lang) { state.lang = hit.language; langEl.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.lang === state.lang)); render(); }
+      openAd(hit.slug, current());
+    }
   }
 })();
 
