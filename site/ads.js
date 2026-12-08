@@ -473,6 +473,7 @@ window.ADS = [
   "poster_url": "/ads/purely-nutrient-tinder-date-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b06d23c75a7f4fa5ab65320",
   "rank": 109,
+  "brief_url": "https://docs.google.com/document/d/1r1yE2rMM0QiNE-iUUYfX_yB5a0WukMFCSnCodEa1N90/edit?usp=sharing",
   "category": "Supplements",
   "format_group": "Story & skit"
  },
@@ -849,6 +850,7 @@ window.ADS = [
   "poster_url": "/ads/primals-1938-bristles-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e66545faabbfced097d8",
   "rank": 28,
+  "brief_url": "https://docs.google.com/document/d/19DlBsYXJq5glTCYn-mlQcqFlBebmUoSCtkbWTgEkVfI/edit?usp=sharing",
   "category": "Beauty & personal care",
   "format_group": "Explainer"
  },
@@ -874,6 +876,7 @@ window.ADS = [
   "poster_url": "/ads/scandi-gum-gum-vs-mint-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e67b40b7e0a28e94638c",
   "rank": 13,
+  "brief_url": "https://docs.google.com/document/d/1Qzz9JKovrFTCZWtIezN1ByEqkQ5YLNrnFByGzvx_nEA/edit?usp=sharing",
   "category": "Food & drink",
   "format_group": "Story & skit"
  },
@@ -950,6 +953,7 @@ window.ADS = [
   "poster_url": "/ads/hello-klean-curly-hair-video-01.webp",
   "video_embed": "https://play.gumlet.io/embed/6b04e59740b7e0a28e9461c5",
   "rank": 42,
+  "brief_url": "https://docs.google.com/document/d/19I4bmxY6nW98h6A6d23WCz1EdcdRnCGCi9pCD8xdoWM/edit?usp=sharing",
   "category": "Beauty & personal care",
   "format_group": "UGC & talking head"
  },
