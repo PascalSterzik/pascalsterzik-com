@@ -276,16 +276,27 @@ p { margin: 0; }
 .chip { min-height: 44px; padding: 0 .95rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: transparent; color: var(--on-dark); font: 500 .92rem/1 var(--font-body); cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; transition: border-color .2s, background-color .2s; }
 .chip:hover { border-color: rgba(255,255,255,.35); }
 .chip[aria-expanded="true"] { background: rgba(255,255,255,.08); }
-.chip.active { border-color: var(--amber); }
+.chip.active { border-color: var(--amber); background: rgba(242,164,58,.1); }
+.chip .lbl { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .chip .n { background: var(--amber); color: var(--navy-900); border-radius: 999px; font-size: .75rem; font-weight: 700; min-width: 20px; height: 20px; display: inline-grid; place-items: center; padding: 0 6px; }
 .chip .n[hidden], .clear[hidden], .empty[hidden] { display: none; }
 .chip svg { opacity: .7; }
 .pop { position: absolute; top: calc(100% + 8px); left: 0; z-index: var(--z-popover); min-width: 240px; max-height: 340px; overflow: auto; background: var(--navy-800); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 6px; box-shadow: 0 20px 50px -12px rgba(0,0,0,.6); }
 .pop[hidden] { display: none; }
-.pop label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border-radius: 8px; cursor: pointer; font-size: .93rem; }
-.pop label:hover { background: rgba(255,255,255,.07); }
-.pop input { accent-color: var(--amber); width: 18px; height: 18px; }
-.pop .c { margin-left: auto; color: #8A99AE; font-size: .82rem; }
+.pop { min-width: 260px; padding: 8px; border-radius: 14px; border-color: rgba(255,255,255,.14); box-shadow: 0 24px 60px -12px rgba(0,0,0,.7); scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+/* filter options (dropdown and phone sheet): own checkbox, readable text, count as a small pill, picked row tinted */
+.fopt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px 0 12px; border-radius: 10px; cursor: pointer; color: #F1F4F8; font: 500 .95rem/1.25 var(--font-body); white-space: nowrap; transition: background .15s; }
+.fopt:hover { background: rgba(255,255,255,.07); }
+.fopt:active { background: rgba(255,255,255,.1); }
+.fopt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.fopt .box { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid rgba(255,255,255,.5); display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.fopt input:checked + .box { background: var(--amber); border-color: var(--amber); }
+.fopt input:checked + .box::after { content: ""; width: 5px; height: 9px; border: solid var(--navy-900); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+.fopt input:focus-visible + .box { outline: 2px solid var(--amber); outline-offset: 2px; }
+.fopt:has(input:checked) { background: rgba(242,164,58,.12); }
+.fopt .t { flex: 1; }
+.fopt .c { flex: none; min-width: 26px; text-align: center; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.08); color: #D5DDE8; font-size: .8rem; font-weight: 600; }
 .clear { background: none; border: 0; color: var(--amber); font: 600 .92rem var(--font-body); cursor: pointer; min-height: 44px; padding: 0 .5rem; }
 .clear:hover { text-decoration: underline; }
 .result-count { color: #8A99AE; font-size: .92rem; margin-left: auto; }
@@ -668,9 +679,8 @@ html { background: var(--navy-900); }
 .sheet-row { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 10px; border-radius: 10px; color: var(--on-dark); font: 500 1rem var(--font-body); cursor: pointer; }
 .sheet-row + .sheet-row { border-top: 1px solid rgba(255,255,255,.06); }
 .sheet-row:active { background: rgba(255,255,255,.06); }
-.sheet-row span:first-child { flex: 1; }
-.sheet-row .c { color: #A9B6C8; font-size: .85rem; }
-.sheet-row input { width: 22px; height: 22px; accent-color: var(--amber); flex: none; }
+.sheet-row.fopt { font-size: 1rem; white-space: normal; }
+.sheet-row .box { width: 22px; height: 22px; border-radius: 6px; }
 @media (min-width: 640px) { .sheet { display: none !important; } }
 
 /* phones: the two toggles fill the whole row; the space is shared out inside them */

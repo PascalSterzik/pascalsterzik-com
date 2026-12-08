@@ -412,13 +412,13 @@
       state.f[k].forEach(v => { if (!n.has(v)) n.set(v, 0); }); // a pick stays visible (count 0) so it can be unticked
       return sortVals(k, [...n.keys()], fmt).map(v => [v, n.get(v), fmt(v)]);
     }
-    chipsEl.innerHTML = FILTERS.map(([k, label]) => `<div class="chip-wrap" data-wrap="${k}"><button class="chip" data-chip="${k}" aria-expanded="false" aria-haspopup="true">${label}<span class="n" hidden></span>${chevron}</button>
+    chipsEl.innerHTML = FILTERS.map(([k, label]) => `<div class="chip-wrap" data-wrap="${k}"><button class="chip" data-chip="${k}" aria-expanded="false" aria-haspopup="true"><span class="lbl">${label}</span><span class="n" hidden></span>${chevron}</button>
         <div class="pop" hidden data-pop="${k}"></div></div>`).join('') + `<button class="clear" id="clear-all" hidden>Clear all</button>`;
     function fillPops() {
       FILTERS.forEach(([k]) => {
         const opts = options(k);
         chipsEl.querySelector(`[data-wrap="${k}"]`).hidden = opts.length < 2 && !state.f[k].size; // one option filters nothing
-        chipsEl.querySelector(`[data-pop="${k}"]`).innerHTML = opts.map(([v, c, l]) => `<label><input type="checkbox" value="${esc(v)}" data-f="${k}"${state.f[k].has(v) ? ' checked' : ''}>${esc(l)}<span class="c">${c}</span></label>`).join('');
+        chipsEl.querySelector(`[data-pop="${k}"]`).innerHTML = opts.map(([v, c, l]) => `<label class="fopt"><input type="checkbox" value="${esc(v)}" data-f="${k}"${state.f[k].has(v) ? ' checked' : ''}><span class="box" aria-hidden="true"></span><span class="t">${esc(l)}</span><span class="c">${c}</span></label>`).join('');
       });
     }
     chipsEl.addEventListener('click', e => {
@@ -473,7 +473,7 @@
       sheetKey = k;
       const [, label] = FILTERS.find(f => f[0] === k);
       sheet.querySelector('#sheet-title').textContent = label;
-      sheetBody.innerHTML = options(k).map(([v, c, l]) => `<label class="sheet-row"><span>${esc(l)}</span><span class="c">${c}</span><input type="checkbox" value="${esc(v)}"${state.f[k].has(v) ? ' checked' : ''}></label>`).join('');
+      sheetBody.innerHTML = options(k).map(([v, c, l]) => `<label class="sheet-row fopt"><input type="checkbox" value="${esc(v)}"${state.f[k].has(v) ? ' checked' : ''}><span class="box" aria-hidden="true"></span><span class="t">${esc(l)}</span><span class="c">${c}</span></label>`).join('');
       sheetBody.scrollTop = 0;
       prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
       sheet.hidden = false;
@@ -532,7 +532,11 @@
       const openPop = chipsEl.querySelector('.pop:not([hidden])');
       fillPops();
       if (openPop) placePop(openPop.previousElementSibling, openPop);
-      chipsEl.querySelectorAll('.chip').forEach(c => { const n = state.f[c.dataset.chip].size; const b = c.querySelector('.n'); b.hidden = !n; b.textContent = n; c.classList.toggle('active', !!n); });
+      chipsEl.querySelectorAll('.chip').forEach(c => {
+        const k = c.dataset.chip, [, label, fmt] = FILTERS.find(f => f[0] === k), s = state.f[k], n = s.size, b = c.querySelector('.n');
+        c.querySelector('.lbl').textContent = n === 1 ? `${label}: ${fmt([...s][0])}` : label;
+        b.hidden = n < 2; b.textContent = n; c.classList.toggle('active', !!n);
+      });
       empty.hidden = list.length > 0;
       document.getElementById('clear-all').hidden = !(nFilters || state.q) || !empty.hidden; // the empty state has its own button
       draw();

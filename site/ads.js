@@ -64,7 +64,7 @@ window.ADS = [
   "featured": true,
   "rank": 4,
   "category": "Supplements",
-  "format_group": "Curiosity & proof"
+  "format_group": "Headline + single image"
  },
  {
   "slug": "gotyu-clay-scene-01",
@@ -314,7 +314,7 @@ window.ADS = [
   "featured": true,
   "rank": 34,
   "category": "Pets",
-  "format_group": "Curiosity & proof"
+  "format_group": "Headline + single image"
  },
  {
   "slug": "elvetta-newspaper-fastest-way-de-01",
@@ -404,7 +404,7 @@ window.ADS = [
   "sort_order": 69,
   "rank": 65,
   "category": "Apparel & footwear",
-  "format_group": "Curiosity & proof"
+  "format_group": "Headline + single image"
  },
  {
   "slug": "elvetta-tv-morning-tip-de-01",
